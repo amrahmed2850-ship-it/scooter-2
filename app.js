@@ -1,8 +1,8 @@
 import { num, norm, monthly } from './shared.js';
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// اللافتات والعدادات بتتحرك أول ما تظهر
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .25 });
+// اللافتات والعدادات ظاهرة من الأصل، والحركة إضافة بتشتغل أول ما نوصلها
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }));
 document.querySelectorAll('.signs li,.dial').forEach(e => seen.observe(e));
 
 // السكوتر بيدخل سايق لقدام: اللي باصص يمين بيدخل من الشمال والعكس
